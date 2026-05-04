@@ -1,0 +1,12 @@
+package com.atomicpay.payment.refund.dto;
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+
+public record RefundRequest(
+        @NotNull(message = "amount is required")
+        @Min(value = 1, message = "amount must be at least 1")
+        Long amount,
+
+        String reason
+) {}
